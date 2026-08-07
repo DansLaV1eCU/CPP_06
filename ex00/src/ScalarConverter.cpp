@@ -6,7 +6,7 @@
 /*   By: danslav1e <danslav1e@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/26 20:30:13 by danslav1e         #+#    #+#             */
-/*   Updated: 2026/08/07 20:51:06 by danslav1e        ###   ########.fr       */
+/*   Updated: 2026/08/07 21:30:20 by danslav1e        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,9 +67,13 @@ static e_type detectType(const std::string &literal) {
 	// Look for decimal point
 	bool hasDecimal = false;
 	size_t decimalPos = 0;
+	bool hasDigits = false;
 	
 	for (size_t i = 0; i < toCheck.length(); i++) {
 		if (i == 0 && (toCheck[i] == '+' || toCheck[i] == '-')) {
+			if ( toCheck[i + 1] && !std::isdigit(toCheck[i + 1])) {
+				return INVALID;
+			}
 			continue;
 		}
 		if (toCheck[i] == '.') {
@@ -79,9 +83,14 @@ static e_type detectType(const std::string &literal) {
 			decimalPos = i;
 		} else if (!std::isdigit(toCheck[i])) {
 			return INVALID;
+		} else {
+			hasDigits = true;
 		}
 	}
-	
+
+	if (!hasDigits)
+		return INVALID;
+
 	// If it has decimal point, it's float or double
 	if (hasDecimal) {
 		// Must have at least one digit before and after decimal
@@ -121,8 +130,11 @@ static void printFloat(double d) {
 		else
 			std::cout << "float: -inff" << std::endl;
 	} else {
-		float f = static_cast<float>(d);
-		std::cout << "float: " << std::fixed << std::setprecision(1) << f << "f" << std::endl;
+		if (d == static_cast<int>(d)) {
+			std::cout << "float: " << d << ".0f" << std::endl;
+		} else {
+			std::cout << "float: " << static_cast<float>(d) << "f" << std::endl;
+		}
 	}
 }
 
@@ -135,7 +147,11 @@ static void printDouble(double d) {
 		else
 			std::cout << "double: -inf" << std::endl;
 	} else {
-		std::cout << "double: " << std::fixed << std::setprecision(1) << d << std::endl;
+		if (d == static_cast<int>(d)) {
+			std::cout << "double: " << d << ".0" << std::endl;
+		} else {
+			std::cout << "double: " << d << std::endl;
+		}
 	}
 }
 
