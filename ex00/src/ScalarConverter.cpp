@@ -6,7 +6,7 @@
 /*   By: danslav1e <danslav1e@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/26 20:30:13 by danslav1e         #+#    #+#             */
-/*   Updated: 2026/07/01 19:17:21 by danslav1e        ###   ########.fr       */
+/*   Updated: 2026/08/07 20:51:06 by danslav1e        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,10 +97,10 @@ static e_type detectType(const std::string &literal) {
 static void printChar(double d) {
 	if (d < 0 || d > 127 || std::isnan(d) || std::isinf(d))
 		std::cout << "char: impossible" << std::endl;
-	else if (!std::isprint((int)d))
+	else if (!std::isprint(static_cast<int>(d)))
 		std::cout << "char: Non displayable" << std::endl;
 	else
-		std::cout << "char: '" << (char)d << "'" << std::endl;
+		std::cout << "char: '" << static_cast<char>(d) << "'" << std::endl;
 }
 
 static void printInt(double d) {
@@ -109,7 +109,7 @@ static void printInt(double d) {
 	else if (d > std::numeric_limits<int>::max() || d < std::numeric_limits<int>::min())
 		std::cout << "int: impossible" << std::endl;
 	else
-		std::cout << "int: " << (int)d << std::endl;
+		std::cout << "int: " << static_cast<int>(d) << std::endl;
 }
 
 static void printFloat(double d) {
@@ -121,7 +121,7 @@ static void printFloat(double d) {
 		else
 			std::cout << "float: -inff" << std::endl;
 	} else {
-		float f = (float)d;
+		float f = static_cast<float>(d);
 		std::cout << "float: " << std::fixed << std::setprecision(1) << f << "f" << std::endl;
 	}
 }
@@ -154,7 +154,7 @@ void ScalarConverter::convert(const std::string &literal) {
 	// Parse the value based on type
 	if (type == CHAR) {
 		// For char type, use the ASCII value
-		value = (double)(unsigned char)literal[0];
+		value = static_cast<double>(static_cast<unsigned char>(literal[0]));
 	} else {
 		// For numeric types, use stringstream
 		std::stringstream ss(literal);
