@@ -6,7 +6,7 @@
 /*   By: danslav1e <danslav1e@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 19:07:57 by danslav1e         #+#    #+#             */
-/*   Updated: 2026/07/01 19:16:50 by danslav1e        ###   ########.fr       */
+/*   Updated: 2026/08/07 21:48:49 by danslav1e        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ class ScalarType
 		int _intValue;
 		float _floatValue;
 		double _doubleValue;
-
 };
 
 #endif
