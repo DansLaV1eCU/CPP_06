@@ -7,7 +7,7 @@ CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 SRC_PATH := src/
 
 SRC = main.cpp \
-		Data.cpp
+		Serializer.cpp
 
 SRCS  := $(SRC_PATH)$(SRC)
 

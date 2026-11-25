@@ -1,27 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ScalarType.hpp                                     :+:      :+:    :+:   */
+/*   Serializer.hpp                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: danslav1e <danslav1e@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/07/01 19:07:57 by danslav1e         #+#    #+#             */
-/*   Updated: 2026/08/07 21:48:49 by danslav1e        ###   ########.fr       */
+/*   Created: 2026/07/01 19:15:00 by danslav1e         #+#    #+#             */
+/*   Updated: 2026/11/25 20:11:31 by danslav1e        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef SCALAR_TYPE_HPP
-#define SCALAR_TYPE_HPP
+#ifndef SERIALIZER_HPP
+#define SERIALIZER_HPP
 
-#include "ScalarConverter.hpp"
+#include <stdint.h>
+#include "Data.hpp"
 
-class ScalarType
-{
+class Serializer {
 	public:
-		e_type _type;
-		int _intValue;
-		float _floatValue;
-		double _doubleValue;
+		static uintptr_t serialize(Data* ptr);
+		static Data* deserialize(uintptr_t raw);
+
+	private:
+		Serializer();
+		~Serializer();
+		Serializer(const Serializer& other);
+		Serializer& operator=(const Serializer& other);
 };
 
 #endif
