@@ -6,7 +6,7 @@
 /*   By: danslav1e <danslav1e@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 19:40:00 by danslav1e         #+#    #+#             */
-/*   Updated: 2026/11/17 14:50:49 by danslav1e        ###   ########.fr       */
+/*   Updated: 2026/11/25 21:53:32 by danslav1e        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,8 @@ int main()
 
     std::cout << "--- Explicit Allocation Tests ---" << std::endl;
     
-    Base* a = new A();
+    // Base* a = new A();
+	Base* a = NULL;
     Base* b = new B();
     Base* c = new C();
     

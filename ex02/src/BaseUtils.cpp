@@ -6,7 +6,7 @@
 /*   By: danslav1e <danslav1e@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/01 19:40:00 by danslav1e         #+#    #+#             */
-/*   Updated: 2026/08/08 19:05:48 by danslav1e        ###   ########.fr       */
+/*   Updated: 2026/11/25 21:51:44 by danslav1e        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 #include <cstdlib>
 #include <iostream>
 #include <stdexcept>
-#include <ctime>
 
 Base* generate(void)
 {
@@ -36,6 +35,8 @@ void identify(Base* p)
 		std::cout << "B" << std::endl;
 	else if (dynamic_cast<C*>(p))
 		std::cout << "C" << std::endl;
+	else
+		std::cout << "Unknown type" << std::endl;
 }
 
 void identify(Base& p)
