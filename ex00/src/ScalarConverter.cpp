@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ScalarConverter.cpp                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: danslav1e <danslav1e@student.42.fr>        +#+  +:+       +#+        */
+/*   By: llupache <llupache@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/26 20:30:13 by danslav1e         #+#    #+#             */
-/*   Updated: 2026/07/01 19:17:21 by danslav1e        ###   ########.fr       */
+/*   Updated: 2026/10/21 18:07:54 by llupache         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,22 +21,24 @@
 #include <limits>
 
 // Default constructor
-ScalarConverter::ScalarConverter(void) {}
+ScalarConverter::ScalarConverter( void ) {
+}
 
 // Copy constructor
-ScalarConverter::ScalarConverter(const ScalarConverter &other) {
+ScalarConverter::ScalarConverter( const ScalarConverter &other ) {
   *this = other;
 }
 
 // Copy assignment operator
-ScalarConverter &ScalarConverter::operator=(const ScalarConverter &other) {
-  if (this != &other) {
+ScalarConverter &ScalarConverter::operator=( const ScalarConverter &other ) {
+  if ( this != &other ) {
   }
-  return *this;
+  return ( *this );
 }
 
 // Destructor
-ScalarConverter::~ScalarConverter(void) {}
+ScalarConverter::~ScalarConverter( void ) {
+}
 
 static e_type detectType(const std::string &literal) {
 	if (literal.length() == 0)

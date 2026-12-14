@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ScalarConverter.hpp                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: danslav1e <danslav1e@student.42.fr>        +#+  +:+       +#+        */
+/*   By: llupache <llupache@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/26 20:07:19 by danslav1e         #+#    #+#             */
-/*   Updated: 2026/07/01 19:11:00 by danslav1e        ###   ########.fr       */
+/*   Updated: 2026/10/21 18:04:26 by llupache         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,15 +19,15 @@
 enum e_type { CHAR, INT, FLOAT, DOUBLE, INVALID };
 
 class ScalarConverter {
-private:
-public:
-  ScalarConverter(void);                         // Default constructor
-  ScalarConverter(const ScalarConverter &other); // Copy constructor
-  ScalarConverter &
-  operator=(const ScalarConverter &other); // Copy assignment operator
-  ~ScalarConverter(void);                  // Destructor
+    private:
 
-  static void convert(const std::string &literal);
+    public:
+    ScalarConverter( void );                         // Default constructor
+    ScalarConverter( const ScalarConverter &other ); // Copy constructor
+    ScalarConverter &operator=( const ScalarConverter &other ); // Copy assignment operator
+    ~ScalarConverter( void );                  // Destructor
+
+    static void convert( const std::string &literal );
 };
 
 #endif
