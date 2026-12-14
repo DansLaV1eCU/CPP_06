@@ -6,7 +6,7 @@
 /*   By: llupache <llupache@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/26 20:07:19 by danslav1e         #+#    #+#             */
-/*   Updated: 2026/10/21 18:04:26 by llupache         ###   ########.fr       */
+/*   Updated: 2026/12/14 19:00:16 by llupache         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,16 +18,16 @@
 
 enum e_type { CHAR, INT, FLOAT, DOUBLE, INVALID };
 
-class ScalarConverter {
-    private:
-
-    public:
-    ScalarConverter( void );                         // Default constructor
-    ScalarConverter( const ScalarConverter &other ); // Copy constructor
-    ScalarConverter &operator=( const ScalarConverter &other ); // Copy assignment operator
-    ~ScalarConverter( void );                  // Destructor
-
-    static void convert( const std::string &literal );
+class ScalarConverter
+{
+	private:
+		ScalarConverter(void);
+		ScalarConverter(const ScalarConverter &other);
+		ScalarConverter &operator=(const ScalarConverter &other);
+		~ScalarConverter(void);
+		
+	public:
+		static void convert(const std::string &literal);
 };
 
 #endif
