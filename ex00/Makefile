@@ -19,7 +19,7 @@ INC_PATH := -I ./includes/
 
 all: $(NAME)
 
-$(OBJ_PATH)%.o: $(SRC_PATH)%.cpp | $(OBJ_PATH)
+$(OBJ_PATH)%.o: $(SRC_PATH)%.cpp includes/ScalarConverter.hpp | $(OBJ_PATH)
 	@$(CXX) $(CXXFLAGS) -c $< -o $@ $(INC_PATH)
 
 $(OBJ_PATH):
